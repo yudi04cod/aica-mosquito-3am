@@ -40,6 +40,10 @@ def validate() -> None:
         raise SystemExit("must close with the return-visit promise")
     if "your" not in TEXT.lower() or "!" in TEXT or "?" in TEXT:
         raise SystemExit("second-person, deadpan: needs 'your', no ! or ?")
+    if not TEXT.isascii():
+        raise SystemExit("entry must be plain ASCII for byte-stable output")
+    if "five-star tasting menu" not in TEXT:
+        raise SystemExit("must keep the tasting-menu punchline")
 
 
 def main() -> int:
