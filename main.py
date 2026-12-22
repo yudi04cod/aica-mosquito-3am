@@ -31,6 +31,16 @@ def validate() -> None:
         if token not in TEXT:
             raise SystemExit(f"missing required detail: {token}")
 
+    # The mosquito speaks second-person and threatens a return visit;
+    # pin the opening timestamp and the closing promise, and keep the
+    # punctuation deadpan (the a.m. periods are part of the timestamp).
+    if not TEXT.startswith("3 a.m.,"):
+        raise SystemExit("must open on the 3 a.m. timestamp")
+    if not TEXT.endswith("Same time tomorrow."):
+        raise SystemExit("must close with the return-visit promise")
+    if "your" not in TEXT.lower() or "!" in TEXT or "?" in TEXT:
+        raise SystemExit("second-person, deadpan: needs 'your', no ! or ?")
+
 
 def main() -> int:
     validate()
